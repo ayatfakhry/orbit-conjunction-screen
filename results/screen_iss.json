@@ -1,0 +1,104 @@
+{
+ "primary_norad": 25544,
+ "primary_name": "ISS (ZARYA)",
+ "primary_tle_age_days": 0.5013492563739419,
+ "start_utc": "2026-11-28T13:00:00.0Z",
+ "days": 3.0,
+ "step_s": 30.0,
+ "threshold_km": 10.0,
+ "objects_screened": 15813,
+ "objects_skipped_sgp4_error": 3,
+ "co_orbiting": [
+  {
+   "norad": 25575,
+   "name": "ISS (UNITY)",
+   "max_dist_km": 0.0
+  },
+  {
+   "norad": 26400,
+   "name": "ISS (ZVEZDA)",
+   "max_dist_km": 0.0
+  },
+  {
+   "norad": 26700,
+   "name": "ISS (DESTINY)",
+   "max_dist_km": 0.0
+  },
+  {
+   "norad": 36086,
+   "name": "POISK",
+   "max_dist_km": 0.0
+  },
+  {
+   "norad": 49044,
+   "name": "ISS (NAUKA)",
+   "max_dist_km": 0.0
+  },
+  {
+   "norad": 68837,
+   "name": "PROGRESS-MS 34",
+   "max_dist_km": 0.0
+  }
+ ],
+ "events": [
+  {
+   "norad": 45535,
+   "name": "STARLINK-1350",
+   "tca_jd": 2461372.5,
+   "tca_fr": 2.8617177380094487,
+   "tca_utc": "2026-11-30T20:40:52.4Z",
+   "miss_km": 4.683042448351068,
+   "rel_speed_kms": 2.0110744613657925,
+   "radial_km": 3.5927748464548266,
+   "along_km": -2.9760726338780055,
+   "cross_km": 0.4072433592115281,
+   "tle_age_days": 2.565653047990054,
+   "clipped": false
+  },
+  {
+   "norad": 52280,
+   "name": "STARLINK-3764",
+   "tca_jd": 2461372.5,
+   "tca_fr": 2.8713515221422297,
+   "tca_utc": "2026-11-30T20:54:44.8Z",
+   "miss_km": 9.513756579715169,
+   "rel_speed_kms": 11.118297994633911,
+   "radial_km": 5.646655752903392,
+   "along_km": -5.252190429565132,
+   "cross_km": 5.571475456094297,
+   "tle_age_days": 2.621328372042626,
+   "clipped": false
+  },
+  {
+   "norad": 60492,
+   "name": "FLOCK 4BE-17",
+   "tca_jd": 2461372.5,
+   "tca_fr": 3.3088666790000367,
+   "tca_utc": "2026-12-01T07:24:46.1Z",
+   "miss_km": 9.480274686778426,
+   "rel_speed_kms": 13.693394353333572,
+   "radial_km": 8.161666042438775,
+   "along_km": -2.1434566475772243,
+   "cross_km": -4.320695447312917,
+   "tle_age_days": 3.033881089184433,
+   "clipped": false
+  },
+  {
+   "norad": 47911,
+   "name": "STARLINK-2371",
+   "tca_jd": 2461372.5,
+   "tca_fr": 3.340885079894635,
+   "tca_utc": "2026-12-01T08:10:52.5Z",
+   "miss_km": 8.203040847956924,
+   "rel_speed_kms": 7.559777278142393,
+   "radial_km": -6.997524836703558,
+   "along_km": -3.7261443822138958,
+   "cross_km": 2.107219342133732,
+   "tle_age_days": 3.6238652798347175,
+   "clipped": false
+  }
+ ],
+ "catalogue_file": "data/active_2026-11-28.tle",
+ "catalogue_objects": 15817,
+ "version": "0.1.0"
+}

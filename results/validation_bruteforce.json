@@ -1,0 +1,16 @@
+{
+ "threshold_km": 25.0,
+ "days": 1.0,
+ "brute_step_s": 2.0,
+ "objects_in_band": 771,
+ "screen_events": 24,
+ "brute_minima_below_5km": 0,
+ "recall_misses": 0,
+ "posthoc_brute_minima_below_20km": 10,
+ "posthoc_recall_misses_20km": 0,
+ "consistency_failures": 0,
+ "criteria_met": true,
+ "misses": [],
+ "posthoc_misses": [],
+ "failures": []
+}
