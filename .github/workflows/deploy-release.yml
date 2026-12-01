@@ -1,0 +1,27 @@
+name: Assemble release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace content with release 0.2.0
+        run: |
+          cat release-part-* | base64 -d > /tmp/release.zip
+          mkdir -p /tmp/newrel /tmp/stage
+          unzip -q /tmp/release.zip -d /tmp/newrel
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a /tmp/newrel/. /tmp/stage/
+          rm -rf /tmp/stage/.github
+          cp -a /tmp/stage/. .
+          git config user.name "ayatfakhry"
+          git config user.email "144401743+ayatfakhry@users.noreply.github.com"
+          git add -A
+          git commit -m "Release 0.2.0"
+          git push
