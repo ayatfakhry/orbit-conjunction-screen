@@ -1,0 +1,16 @@
+{
+ "primary": 25544,
+ "threshold_km": 10.0,
+ "days": 3.0,
+ "steps_s": [
+  30.0,
+  10.0
+ ],
+ "n_coarse": 4,
+ "n_fine": 4,
+ "only_coarse": 0,
+ "only_fine": 0,
+ "max_d_tca_s": 0.0012472271919250488,
+ "max_d_miss_km": 2.3088723262176813e-05,
+ "agree": true
+}

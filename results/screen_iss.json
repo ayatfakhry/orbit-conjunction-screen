@@ -6,8 +6,10 @@
  "days": 3.0,
  "step_s": 30.0,
  "threshold_km": 10.0,
- "objects_screened": 15813,
- "objects_skipped_sgp4_error": 3,
+ "objects_screened": 15816,
+ "objects_skipped_sgp4_error": 0,
+ "objects_partial_sgp4_error": 3,
+ "partial_errors": true,
  "co_orbiting": [
   {
    "norad": 25575,
@@ -100,5 +102,5 @@
  ],
  "catalogue_file": "data/active_2026-11-28.tle",
  "catalogue_objects": 15817,
- "version": "0.1.0"
+ "version": "0.2.0"
 }

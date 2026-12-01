@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit conjunction screen: who comes close to the ISS, Tiangong and Hubble</title>
+<meta name="description" content="Close-approach screening of three crewed and scientific spacecraft against 15,817 public orbits, with its checks and limits.">
+<meta property="og:title" content="Orbit conjunction screen"><meta property="og:type" content="website"><meta property="og:url" content="__PAGES__">
+<meta property="og:description" content="Close approaches to the ISS, the Chinese space station and Hubble from public two-line element sets, checked against Skyfield and a brute-force scan.">
+<style>__CSS__</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="#top">Orbit conjunction screen</a>
+<nav aria-label="Sections"><a href="#events">Approaches</a><a href="#geometry">Geometry</a><a href="#distribution">Distribution</a><a href="#checks">Checks</a><a href="#limits">Limits</a><a class="repo" href="__REPO__">Code</a></nav></div></header>
+<main id="top">
+<header class="hero"><div class="wrap">
+  <h1>Which satellites pass close to the ISS, Tiangong and Hubble?</h1>
+  <p class="lede measure" id="lede"></p>
+  <div class="pick" id="pick" role="group" aria-label="Spacecraft"></div>
+</div></header>
+
+<section class="first" id="events"><div class="wrap">
+  <div class="facts" id="facts"></div>
+  <div class="chart wide" id="timeline"></div>
+  <div class="legend"><span><i style="background:var(--indigo)"></i>One close approach: when it happens and how close (0 km at the bottom)</span><span><i style="background:var(--amber)"></i>Closer than 2 km</span></div>
+  <p class="small" id="tl-note"></p>
+  <div class="table" style="margin-top:18px"><table id="ev-table"></table></div>
+  <div id="ev-src"></div>
+</div></section>
+
+<section id="geometry"><div class="wrap">
+  <h2>How they pass</h2>
+  <p class="measure">Where each object is relative to the spacecraft at the moment of closest approach, in the spacecraft's own axes:
+    radial (up, away from Earth), along-track (in the direction of flight) and cross-track (out of the orbit plane).</p>
+  <div class="two"><div class="chart" id="geo-ra"></div><div class="chart" id="geo-rc"></div></div>
+</div></section>
+
+<section id="distribution"><div class="wrap">
+  <h2>How often it happens around the ISS</h2>
+  <p class="measure" id="dist-text"></p>
+  <div class="chart" id="dist"></div><div id="dist-src"></div>
+</div></section>
+
+<section id="checks"><div class="wrap">
+  <h2>How the screening was checked</h2>
+  <p class="measure">Each check had its pass criterion written in the script before it was first run. One of them turned out to test
+    nothing, and that is reported as such.</p>
+  <div class="checks" id="check-cards"></div><div id="check-src"></div>
+  <h3 style="margin-top:26px">Docked to the spacecraft, so not counted as approaches</h3><p id="co"></p>
+</div></section>
+
+<section id="limits"><div class="wrap"><h2>Limits</h2><ul class="limits measure" id="limits-list"></ul></div></section>
+</main>
+<footer><div class="wrap">
+  <p>Orbit conjunction screen __VERSION__. Orbits: CelesTrak public GP data (active satellites), frozen on 2026-11-28. Propagation: SGP4.
+    A screening tool, not a collision-probability service.</p>
+  <p>Code and every result file: <a href="__REPO__">__REPO__</a>. Every number on this page is read from the result files when the page is built.</p>
+</div></footer>
+<script>window.DATA = __DATA__;</script>
+<script>__APP__</script>
+</body></html>

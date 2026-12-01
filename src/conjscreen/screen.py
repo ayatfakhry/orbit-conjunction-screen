@@ -12,6 +12,9 @@ Method
    samples, with SGP4 re-evaluated at each trial time.
 3b. Objects that stay inside the threshold for more than half the window (docked modules and the like)
    are listed as co-orbiting and not screened as approaches.
+3c. If SGP4 fails for an object part of the way through the window (typically a satellite re-entering), its
+   samples up to the failure are still screened; the failed samples are ignored (v0.2.0; v0.1.0 skipped the
+   whole object).
 4. Events closer than the threshold are reported with the time of closest approach (TCA), the miss distance,
    the relative speed, and the relative position in the primary's radial / along-track / cross-track frame.
 
@@ -37,13 +40,11 @@ def jd_pair(year, month, day, hour=0, minute=0, second=0.0):
 
 def utc_from_jd(jd, fr):
     """ISO string (UTC, whole seconds plus tenths) for a Julian date pair."""
-    t = (jd - 2440587.5) + fr  # days since 1970-01-01
-    secs = t * SEC
-    whole = math.floor(secs)
-    frac = secs - whole
     import datetime as _dt
-    d = _dt.datetime(1970, 1, 1) + _dt.timedelta(seconds=whole)
-    return d.strftime("%Y-%m-%dT%H:%M:%S") + ("%.1f" % frac)[1:] + "Z"
+    tenths = round(((jd - 2440587.5) + fr) * SEC * 10)  # round once, so 59.97 s becomes the next minute, not 59.0
+    whole, frac = divmod(tenths, 10)
+    d = _dt.datetime(1970, 1, 1) + _dt.timedelta(seconds=int(whole))
+    return d.strftime("%Y-%m-%dT%H:%M:%S") + f".{int(frac)}Z"
 
 
 def tle_epoch_jd(sat: Satrec):
@@ -155,11 +156,13 @@ def refine_pair(sat1, sat2, jd, fr_lo, fr_hi, tol_s=0.01):
 
 
 def screen(cat: Catalogue, primary_idx, start, days=3.0, step_s=30.0, threshold_km=10.0, chunk=250,
-           skip_same_norad=True, co_orbiting_fraction=0.5):
+           skip_same_norad=True, co_orbiting_fraction=0.5, partial_errors=True, merge_s=60.0):
     """Screen one primary object against the whole catalogue.
 
     ``start`` is a (jd, fr) pair. Returns a dict with the event list (sorted by TCA) and the screening
-    settings. Objects for which SGP4 reports an error at any grid time are counted and skipped.
+    settings. Samples where SGP4 reports an error are ignored; with ``partial_errors=False`` (the v0.1.0
+    behaviour) an object with an error at any grid time is skipped entirely. Events of the same object less
+    than ``merge_s`` apart are merged, keeping the closest (guards against two equal neighbouring samples).
     """
     jds, frs, n = _grid(start, days, step_s)
     prim = cat.sats[primary_idx]
@@ -171,16 +174,23 @@ def screen(cat: Catalogue, primary_idx, start, days=3.0, step_s=30.0, threshold_
     events = []
     co_orbiting = []
     n_err = 0
+    n_partial = 0
     n_screened = 0
     idxs = [i for i in range(len(cat)) if not (skip_same_norad and cat.norad[i] == cat.norad[primary_idx])]
     for k in range(0, len(idxs), chunk):
         part = idxs[k:k + chunk]
         arr = SatrecArray([cat.sats[i] for i in part])
         e, r, v = arr.sgp4(jds, frs)
-        bad = (e != 0).any(axis=1)
+        badsample = e != 0
+        anybad = badsample.any(axis=1)
+        allbad = badsample.all(axis=1)
+        bad = allbad if partial_errors else anybad
         n_err += int(bad.sum())
+        n_partial += int((anybad & ~allbad).sum()) if partial_errors else 0
         d = np.linalg.norm(r - r1[None], axis=2)
         vrel = np.linalg.norm(v - v1[None], axis=2)
+        d[badsample] = np.inf
+        vrel[badsample] = 0.0
         gate = d - vrel * step_s / 2.0 < threshold_km
         gate[bad] = False
         # Co-orbiting objects (docked modules, a deployed pair still flying together) stay inside the
@@ -199,6 +209,10 @@ def screen(cat: Catalogue, primary_idx, start, days=3.0, step_s=30.0, threshold_
             hi = min(col + 1, n - 1)
             if d[row, col] > d[row, lo] or d[row, col] > d[row, hi]:
                 continue
+            if badsample[row, lo] or badsample[row, hi]:
+                lo, hi = (col if badsample[row, lo] else lo), (col if badsample[row, hi] else hi)
+                if lo == hi:
+                    continue
             if (row, col) in seen:
                 continue
             seen.add((row, col))
@@ -224,7 +238,17 @@ def screen(cat: Catalogue, primary_idx, start, days=3.0, step_s=30.0, threshold_
                 tle_age_days=float((jds[0] + fr) - tle_epoch_jd(sat2)),
                 clipped=bool(clipped)))
     events.sort(key=lambda x: (x["tca_jd"] + x["tca_fr"]))
+    merged = []
+    for ev in events:
+        prev = next((m for m in reversed(merged) if m["norad"] == ev["norad"]
+                     and abs((m["tca_jd"] + m["tca_fr"]) - (ev["tca_jd"] + ev["tca_fr"])) * SEC < merge_s), None)
+        if prev is None:
+            merged.append(ev)
+        elif ev["miss_km"] < prev["miss_km"]:
+            merged[merged.index(prev)] = ev
+    events = merged
     return dict(primary_norad=cat.norad[primary_idx], primary_name=cat.names[primary_idx],
                 primary_tle_age_days=float((jds[0] + frs[0]) - tle_epoch_jd(prim)),
                 start_utc=utc_from_jd(*start), days=days, step_s=step_s, threshold_km=threshold_km,
-                objects_screened=n_screened, objects_skipped_sgp4_error=n_err, co_orbiting=co_orbiting, events=events)
+                objects_screened=n_screened, objects_skipped_sgp4_error=n_err,
+                objects_partial_sgp4_error=n_partial, partial_errors=partial_errors, co_orbiting=co_orbiting, events=events)
